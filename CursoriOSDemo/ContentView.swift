@@ -8,7 +8,6 @@ struct ContentView: View {
         _viewModel = State(initialValue: viewModel)
     }
 
-    private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
     private let coffeeBrown = Color(red: 0.44, green: 0.26, blue: 0.15)
 
     var body: some View {
@@ -35,8 +34,12 @@ struct ContentView: View {
         .padding(24)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color(red: 0.98, green: 0.96, blue: 0.93))
-        .onReceive(timer) { _ in
-            viewModel.tick()
+        .task(id: viewModel.state) {
+            while viewModel.state == .running {
+                try? await Task.sleep(for: .seconds(1))
+                guard !Task.isCancelled, viewModel.state == .running else { return }
+                viewModel.tick()
+            }
         }
         .alert("抽出完了！", isPresented: $showCompletionAlert) {
             Button("OK") {

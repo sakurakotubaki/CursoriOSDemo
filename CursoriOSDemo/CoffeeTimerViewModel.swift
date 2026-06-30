@@ -1,12 +1,13 @@
 import UIKit
 
-enum BrewTimerState {
+enum BrewTimerState: Equatable {
     case idle
     case running
     case paused
     case finished
 }
 
+@MainActor
 @Observable
 final class CoffeeTimerViewModel {
     private static let durationKey = "brewDuration"
