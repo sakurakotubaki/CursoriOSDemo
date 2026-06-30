@@ -7,7 +7,6 @@ enum BrewTimerState: Equatable {
     case finished
 }
 
-@MainActor
 @Observable
 final class CoffeeTimerViewModel {
     private static let durationKey = "brewDuration"
