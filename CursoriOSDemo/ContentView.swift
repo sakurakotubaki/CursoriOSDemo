@@ -1,10 +1,3 @@
-//
-//  ContentView.swift
-//  CursoriOSDemo
-//
-//  Created by 橋本純一 on 2026/06/30.
-//
-
 import SwiftUI
 
 struct ContentView: View {
