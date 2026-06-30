@@ -1,6 +1,6 @@
 import UIKit
 
-enum BrewTimerState: Equatable {
+enum BrewTimerState: Equatable, Sendable {
     case idle
     case running
     case paused
@@ -26,7 +26,7 @@ final class CoffeeTimerViewModel {
     var remainingSeconds: Int
     var state: BrewTimerState = .idle
 
-    init() {
+    nonisolated init() {
         let saved = UserDefaults.standard.integer(forKey: Self.durationKey)
         let initialDuration = saved >= Self.minDuration ? saved : 30
         durationSeconds = initialDuration
@@ -34,7 +34,7 @@ final class CoffeeTimerViewModel {
     }
 
     #if DEBUG
-    init(previewState: BrewTimerState, durationSeconds: Int = 30, remainingSeconds: Int? = nil) {
+    nonisolated init(previewState: BrewTimerState, durationSeconds: Int = 30, remainingSeconds: Int? = nil) {
         self.durationSeconds = durationSeconds
         self.remainingSeconds = remainingSeconds ?? durationSeconds
         self.state = previewState
@@ -92,7 +92,9 @@ final class CoffeeTimerViewModel {
 
         if remainingSeconds == 0 {
             state = .finished
-            triggerHaptic()
+            Task { @MainActor in
+                triggerHaptic()
+            }
         }
     }
 
@@ -101,6 +103,7 @@ final class CoffeeTimerViewModel {
         reset()
     }
 
+    @MainActor
     private func triggerHaptic() {
         let generator = UIImpactFeedbackGenerator(style: .heavy)
         generator.prepare()

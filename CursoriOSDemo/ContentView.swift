@@ -2,14 +2,6 @@ import SwiftUI
 
 struct ContentView: View {
     @State private var viewModel = CoffeeTimerViewModel()
-
-    var body: some View {
-        CoffeeTimerView(viewModel: viewModel)
-    }
-}
-
-struct CoffeeTimerView: View {
-    @Bindable var viewModel: CoffeeTimerViewModel
     @State private var showCompletionAlert = false
 
     private let coffeeBrown = Color(red: 0.44, green: 0.26, blue: 0.15)
@@ -150,14 +142,4 @@ struct CoffeeTimerView: View {
 
 #Preview("待機中") {
     ContentView()
-}
-
-#Preview("実行中") {
-    @Previewable @State var viewModel = CoffeeTimerViewModel(previewState: .running, remainingSeconds: 18)
-    CoffeeTimerView(viewModel: viewModel)
-}
-
-#Preview("完了") {
-    @Previewable @State var viewModel = CoffeeTimerViewModel(previewState: .finished, remainingSeconds: 0)
-    CoffeeTimerView(viewModel: viewModel)
 }
